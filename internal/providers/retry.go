@@ -9,7 +9,7 @@ import (
 
 // RetryConfig holds retry mechanism configuration
 type RetryConfig struct {
-	MaxAttempts int
+	MaxAttempts  int
 	InitialDelay time.Duration
 	MaxDelay     time.Duration
 	Multiplier   float64
@@ -37,7 +37,7 @@ func WithRetry(ctx context.Context, providerName string, config RetryConfig, fn 
 		}
 
 		log.Printf("[%s] Attempt %d/%d", providerName, attempt, config.MaxAttempts)
-		
+
 		err := fn()
 		if err == nil {
 			if attempt > 1 {
